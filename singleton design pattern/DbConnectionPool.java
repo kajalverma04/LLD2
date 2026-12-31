@@ -11,7 +11,7 @@ public class DbConnectionPool {
     /**
      * Eager intialized singleton
      */
-      //   private static final DbConnectionPool instance = new DbConnectionPool("url", "pass", 5);
+      //   private static final DbConnectionPool instance = new DbConnectionPool("url", "pass", 5);//this will work for multithread environment, static will make sure it is initialize wwhile the class loading and accessible by everyone and final make sure it is immutable
     private static DbConnectionPool instance;
 
     private DbConnectionPool(String url, String password, int maxPoolSize) {
@@ -27,7 +27,7 @@ public class DbConnectionPool {
      */
     public static DbConnectionPool getInstance() {
         if (instance == null) {
-            synchronized (DbConnectionPool.class) {
+            synchronized (DbConnectionPool.class) { //without this line the code will work in a single threaded environment, but not in multithreaded environment beecause as soon as a new thread come previous db connection will reset
                 if (instance == null) {
                     instance = new DbConnectionPool("url", "pass", 5);
                 }
